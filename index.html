@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=47411512-db88-41ee-b077-597065f6895c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>翔億物料管理系統</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#f6f7f9;
+  --line:#c7d2e0;
+  --line-soft:#dde4ee;
+  --ink:#101828;
+  --ink-soft:#4b5768;
+  --ink-faint:#8a97a8;
+  --blue:#1d4ed8;
+  --blue-soft:#eef2ff;
+  --surface:#ffffff;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.12);
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:'Noto Sans TC',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  min-height:100vh;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ── Crop marks (signature element) ── */
+.crop{position:fixed;width:22px;height:22px;pointer-events:none;z-index:5;}
+.crop::before,.crop::after{content:'';position:absolute;background:var(--ink-faint);}
+.crop::before{width:100%;height:1px;top:50%;}
+.crop::after{width:1px;height:100%;left:50%;}
+.crop.tl{top:14px;left:14px;}
+.crop.tr{top:14px;right:14px;}
+.crop.bl{bottom:14px;left:14px;}
+.crop.br{bottom:14px;right:14px;}
+@media(max-width:640px){.crop{display:none;}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:56px 32px 80px;}
+@media(max-width:640px){.wrap{padding:36px 18px 56px;}}
+
+/* ── Title block ── */
+.titleblock{
+  border:1px solid var(--line);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  margin-bottom:56px;
+}
+.tb-top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:28px 32px 22px;
+  border-bottom:1px solid var(--line);
+  gap:24px; flex-wrap:wrap;
+}
+.tb-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px; letter-spacing:.14em; color:var(--blue);
+  font-weight:600; margin-bottom:10px;
+}
+.tb-title{
+  font-size:clamp(28px,4vw,40px);
+  font-weight:900; letter-spacing:-.01em; line-height:1.15;
+  margin:0;
+}
+.tb-sub{
+  font-size:14px; color:var(--ink-soft); margin-top:8px; font-weight:400;
+}
+.tb-meta{
+  font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-faint);
+  text-align:right; line-height:1.9; white-space:nowrap;
+}
+.tb-meta b{color:var(--ink-soft); font-weight:600;}
+.tb-strip{
+  display:flex; flex-wrap:wrap;
+  font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-faint);
+}
+.tb-strip div{
+  padding:10px 20px; border-right:1px solid var(--line);
+  display:flex; align-items:center; gap:8px;
+}
+.tb-strip div:last-child{border-right:none;}
+.tb-strip b{color:var(--ink); font-weight:600;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+
+/* ── Section label ── */
+.section-label{
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:20px;
+}
+.section-label .num{
+  font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--blue);
+  font-weight:700; letter-spacing:.06em;
+}
+.section-label .txt{font-size:14px; color:var(--ink-soft); font-weight:500;}
+.section-label .rule{flex:1; height:1px; background:var(--line);}
+
+/* ── Sheet grid ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;}}
+
+.sheet{
+  background:var(--surface);
+  padding:26px 24px 20px;
+  text-decoration:none;
+  color:inherit;
+  display:flex; flex-direction:column;
+  min-height:172px;
+  position:relative;
+  transition:background .15s ease;
+}
+.sheet:hover{background:var(--blue-soft);}
+.sheet:hover .sheet-code{color:var(--blue);}
+.sheet:hover .arrow{transform:translate(3px,-3px);opacity:1;}
+
+.sheet-top{display:flex; justify-content:space-between; align-items:flex-start;}
+.sheet-code{
+  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700;
+  color:var(--ink-faint); letter-spacing:.06em; transition:color .15s ease;
+}
+.arrow{
+  font-size:15px; color:var(--blue); opacity:0; transform:translate(0,0);
+  transition:all .15s ease;
+}
+.sheet-icon{font-size:26px; margin:14px 0 10px;}
+.sheet-name{font-size:17px; font-weight:700; line-height:1.35; margin-bottom:6px;}
+.sheet-desc{font-size:12.5px; color:var(--ink-soft); line-height:1.6; flex:1;}
+.sheet-foot{
+  margin-top:14px; padding-top:12px; border-top:1px solid var(--line-soft);
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-faint);
+  display:flex; justify-content:space-between; align-items:center;
+}
+
+/* ── Footer ── */
+.foot{
+  margin-top:40px; padding-top:20px; border-top:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-faint);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="crop tl"></div>
+<div class="crop tr"></div>
+<div class="crop bl"></div>
+<div class="crop br"></div>
+
+<div class="wrap">
+
+  <div class="titleblock">
+    <div class="tb-top">
+      <div>
+        <div class="tb-eyebrow">SHEET INDEX — 系統索引</div>
+        <h1 class="tb-title">翔億物料管理系統</h1>
+        <div class="tb-sub">工程進度追蹤</div>
+      </div>
+      <div class="tb-meta">
+        <div>DWG NO. <b>INDEX-01</b></div>
+        <div>SYSTEMS <b id="sysCount">5</b></div>
+        <div>STATUS <b>ACTIVE</b></div>
+      </div>
+    </div>
+    <div class="tb-strip">
+      <div><span class="dot"></span>週報中樞 <b>1</b></div>
+      <div><span class="dot"></span>各案系統 <b id="prjCount">4</b></div>
+      <div><span class="dot"></span>即時連動 <b>ON</b></div>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <span class="num">01</span>
+    <span class="txt">各案工作進程表　PROJECT SYSTEMS</span>
+    <span class="rule"></span>
+  </div>
+  <div class="grid" id="gridProjects" style="margin-bottom:48px"></div>
+
+  <div class="section-label">
+    <span class="num">02</span>
+    <span class="txt">週報中樞　DESIGN WEEKLY REPORT</span>
+    <span class="rule"></span>
+  </div>
+  <div class="grid" id="gridReport"></div>
+
+  <div class="foot">
+    <span>翔億物料管理系統 — SHEET INDEX</span>
+    <span id="footDate">2026.12.31</span>
+  </div>
+
+</div>
+
+<script>
+const REPORT = [
+  { code:'RPT-01', icon:'📋', name:'設計部週報', desc:'設計人員週報', url:'https://designdepartmentpro.netlify.app/' },
+];
+
+const PROJECTS = [
+  { code:'PRJ-01', icon:'📦', name:'寶山P4 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋', url:'https://projectbaoshan.arfunginger.workers.dev/' },
+  { code:'PRJ-02', icon:'🚄', name:'左營高鐵', desc:'送審及前置作業／二檢廠／主倉庫／危險品倉儲 等', url:'https://projectgaotie.arfunginger.workers.dev/' },
+  { code:'PRJ-03', icon:'🏗️', name:'高雄P5 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋／警衛室', url:'https://projectp5cup.arfunginger.workers.dev/' },
+  { code:'PRJ-04', icon:'🧪', name:'默克', desc:'送審及前置作業／M01棟／M02棟／M03M04棟／M07棟', url:'https://projectmerck.arfunginger.workers.dev/' },
+];
+
+function sheetHtml(s){
+  return `<a class="sheet" href="${s.url}" target="_blank" rel="noopener">
+    <div class="sheet-top">
+      <span class="sheet-code mono">${s.code}</span>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="sheet-icon">${s.icon}</div>
+    <div class="sheet-name">${s.name}</div>
+    <div class="sheet-desc">${s.desc}</div>
+    <div class="sheet-foot">
+      <span>WORK PROGRESS</span>
+      <span>OPEN →</span>
+    </div>
+  </a>`;
+}
+
+document.getElementById('gridReport').innerHTML = REPORT.map(sheetHtml).join('');
+document.getElementById('gridProjects').innerHTML = PROJECTS.map(sheetHtml).join('');
+document.getElementById('sysCount').textContent = REPORT.length + PROJECTS.length;
+document.getElementById('prjCount').textContent = PROJECTS.length;
+
+const now = new Date();
+document.getElementById('footDate').textContent =
+  now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2,'0') + '.' + String(now.getDate()).padStart(2,'0');
+</script>
+
+
+
+</body></html>
