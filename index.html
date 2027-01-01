@@ -172,7 +172,7 @@ body{
       </div>
       <div class="tb-meta">
         <div>DWG NO. <b>INDEX-01</b></div>
-        <div>SYSTEMS <b id="sysCount">5</b></div>
+        <div>SYSTEMS <b id="sysCount">6</b></div>
         <div>STATUS <b>ACTIVE</b></div>
       </div>
     </div>
@@ -195,7 +195,14 @@ body{
     <span class="txt">週報中樞　DESIGN WEEKLY REPORT</span>
     <span class="rule"></span>
   </div>
-  <div class="grid" id="gridReport"></div>
+  <div class="grid" id="gridReport" style="margin-bottom:48px"></div>
+
+  <div class="section-label">
+    <span class="num">03</span>
+    <span class="txt">物料追蹤　MATERIAL TRACKING</span>
+    <span class="rule"></span>
+  </div>
+  <div class="grid" id="gridTools"></div>
 
   <div class="foot">
     <span>翔億物料管理系統 — SHEET INDEX</span>
@@ -207,6 +214,10 @@ body{
 <script>
 const REPORT = [
   { code:'RPT-01', icon:'📋', name:'設計部週報', desc:'設計人員週報', url:'https://designdepartmentpro.netlify.app/' },
+];
+
+const TOOLS = [
+  { code:'TRK-01', icon:'🚚', name:'下料出貨追蹤', desc:'下料 → 到烤漆廠 → 出貨到工地', url:'https://material-tracker.arfunginger.workers.dev/' },
 ];
 
 const PROJECTS = [
@@ -233,8 +244,9 @@ function sheetHtml(s){
 }
 
 document.getElementById('gridReport').innerHTML = REPORT.map(sheetHtml).join('');
+document.getElementById('gridTools').innerHTML = TOOLS.map(sheetHtml).join('');
 document.getElementById('gridProjects').innerHTML = PROJECTS.map(sheetHtml).join('');
-document.getElementById('sysCount').textContent = REPORT.length + PROJECTS.length;
+document.getElementById('sysCount').textContent = REPORT.length + PROJECTS.length + TOOLS.length;
 document.getElementById('prjCount').textContent = PROJECTS.length;
 
 const now = new Date();
