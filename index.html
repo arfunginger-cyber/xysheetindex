@@ -175,7 +175,8 @@ body{
     </div>
     <div class="tb-strip">
       <div><span class="dot"></span>週報中樞 <b>1</b></div>
-      <div><span class="dot"></span>各案系統 <b>10</b></div>
+      <div><span class="dot"></span>物料追蹤 <b>1</b></div>
+      <div><span class="dot"></span>各案系統 <b>6</b></div>
       <div><span class="dot"></span>雙向同步 <b>ON</b></div>
     </div>
   </div>
@@ -189,7 +190,7 @@ body{
 
   <div class="section-label">
     <span class="num">02</span>
-    <span class="txt">週報中樞　DESIGN WEEKLY REPORT</span>
+    <span class="txt">週報與物料追蹤　WEEKLY REPORT &amp; TRACKING</span>
     <span class="rule"></span>
   </div>
   <div class="grid" id="gridReport"></div>
@@ -204,19 +205,16 @@ body{
 <script>
 const REPORT = [
   { code:'RPT-01', icon:'📋', name:'設計部週報', desc:'設計人員週報', url:'https://designdepartmentpro.netlify.app/' },
+  { code:'TRK-01', icon:'🚚', name:'物料追蹤系統', desc:'下料 → 到烤漆廠 → 出貨到工地', url:'https://material-tracker.arfunginger.workers.dev/' },
 ];
 
 const PROJECTS = [
-  { code:'PRJ-01', icon:'🏢', name:'欽大玻璃', desc:'送審及前置作業／倉庫棟／廠房棟／辦公棟', url:'https://projectqinda.arfunginger.workers.dev/' },
-  { code:'PRJ-02', icon:'🌉', name:'橋科', desc:'送審及前置作業／廠房棟／數位大樓', url:'https://projectqiaoke.arfunginger.workers.dev/' },
-  { code:'PRJ-03', icon:'🏭', name:'高雄P4 FAB', desc:'送審及前置作業／屋突／東向／北向／南向', url:'https://projectp4fab.arfunginger.workers.dev/' },
-  { code:'PRJ-04', icon:'📦', name:'寶山P4 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋', url:'https://projectbaoshan.arfunginger.workers.dev/' },
-  { code:'PRJ-05', icon:'🚄', name:'左營高鐵', desc:'送審及前置作業／二檢廠／主倉庫／危險品倉儲 等', url:'https://projectgaotie.arfunginger.workers.dev/' },
-  { code:'PRJ-06', icon:'🏗️', name:'高雄P5 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋／警衛室', url:'https://projectp5cup.arfunginger.workers.dev/' },
-  { code:'PRJ-07', icon:'🏠', name:'寶山P3 CUP後續工程', desc:'送審及前置作業／BSGS／G7警衛室／G6警衛室／C14梯與LB1大雨遮', url:'https://baoshanp3cup.arfunginger.workers.dev/' },
-  { code:'PRJ-08', icon:'🧪', name:'默克', desc:'送審及前置作業／M01棟／M02棟／M03M04棟／M07棟', url:'https://projectmerck.arfunginger.workers.dev/' },
-  { code:'PRJ-09', icon:'🏬', name:'日月光K18B', desc:'送審及前置作業／三明治板系統／鋁板／格柵／石材／庫板', url:'https://projectk18b.arfunginger.workers.dev/' },
-  { code:'PRJ-10', icon:'🔩', name:'南科FO10管橋', desc:'送審及前置作業／外牆作業', url:'https://projectfo10.arfunginger.workers.dev/' },
+  { code:'PRJ-01', icon:'📦', name:'寶山P4 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋', url:'https://projectbaoshan.arfunginger.workers.dev/' },
+  { code:'PRJ-02', icon:'🚄', name:'左營高鐵', desc:'送審及前置作業／二檢廠／主倉庫／危險品倉儲 等', url:'https://projectgaotie.arfunginger.workers.dev/' },
+  { code:'PRJ-03', icon:'🏗️', name:'高雄P5 CUP', desc:'送審及前置作業／屋突／東西南北向／BSGS／FC管橋／警衛室', url:'https://projectp5cup.arfunginger.workers.dev/' },
+  { code:'PRJ-04', icon:'🧪', name:'默克', desc:'送審及前置作業／M01棟／M02棟／M03M04棟／M07棟', url:'https://projectmerck.arfunginger.workers.dev/' },
+  { code:'PRJ-05', icon:'🏬', name:'日月光K18B', desc:'送審及前置作業／三明治板系統／鋁板／格柵／石材／庫板', url:'https://projectk18b.arfunginger.workers.dev/' },
+  { code:'PRJ-06', icon:'🔩', name:'南科FO10管橋', desc:'送審及前置作業／外牆作業', url:'https://projectfo10.arfunginger.workers.dev/' },
 ];
 
 function sheetHtml(s){
